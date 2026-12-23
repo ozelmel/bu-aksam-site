@@ -55,6 +55,34 @@ header.ust { display: flex; justify-content: space-between; align-items: center;
 .aksam .soz { background: rgba(255,255,255,.55); border-radius: 10px; padding: 10px 12px; font-weight: 400; font-size: 14.5px; }
 .aksam .dene { align-self: flex-start; background: var(--lamba-yazi); color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
 .ekran .kaynak { font-size: 12px; color: #5a6961; padding: 0 4px; }
+.ekran { position: relative; min-height: 452px; }
+.sahne { display: none; flex-direction: column; gap: 12px; }
+.sahne.acik { display: flex; animation: gir .45s ease both; }
+@keyframes gir { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.sahne h4 { margin: 0; font-family: var(--baslik); font-size: 19px; line-height: 1.15; color: #15231d; }
+.sahne .not { font-size: 12.5px; color: #5a6961; margin: 0; }
+.yas-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.yas-liste span { background: #fff; border: 1.5px solid #d6ddd5; border-radius: 12px; padding: 9px 10px; font-size: 13.5px; font-weight: 600; color: #15231d; display: flex; flex-direction: column; }
+.yas-liste span small { font-weight: 400; color: #5a6961; font-size: 12px; }
+.yas-liste span.secili { border-color: #1c6a49; background: #e1efe7; animation: sec .5s .9s ease both; }
+@keyframes sec { from { border-color: #d6ddd5; background: #fff; } to { border-color: #1c6a49; background: #e1efe7; } }
+.balon { border-radius: 14px; padding: 10px 12px; font-size: 14px; line-height: 1.4; }
+.balon.ben { align-self: flex-end; background: #1c6a49; color: #fff; max-width: 88%; border-bottom-right-radius: 4px; }
+.balon.o { background: #fff; border: 1px solid #d6ddd5; color: #15231d; display: flex; flex-direction: column; gap: 7px; border-bottom-left-radius: 4px; animation: gir .5s 1.1s ease both; }
+.balon.o b { display: block; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: #1c6a49; }
+.balon.o .vurgu { background: #f0b233; color: #2a1e02; border-radius: 9px; padding: 7px 9px; }
+.balon.o .vurgu b { color: #2a1e02; }
+.balon.o small { color: #5a6961; font-size: 11.5px; }
+.kayit { background: #fff; border: 1px solid #d6ddd5; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; color: #15231d; display: flex; flex-direction: column; gap: 3px; }
+.kayit small { color: #5a6961; font-size: 12px; }
+.kayit .iyi { align-self: flex-start; background: #e1efe7; color: #1c6a49; font-weight: 600; font-size: 12px; border-radius: 999px; padding: 2px 9px; }
+.tur { max-width: 330px; margin: 14px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.tur-adimlar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tur-adimlar button { font: 600 12.5px var(--govde); color: var(--soluk); background: transparent; border: 0; border-top: 3px solid var(--cizgi); padding: 8px 2px 4px; cursor: pointer; text-align: left; }
+.tur-adimlar button[aria-current="true"] { color: var(--vurgu); border-top-color: var(--vurgu); }
+.tur-alt { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--soluk); }
+.tur-alt button { font: 600 13px var(--govde); color: var(--vurgu); background: transparent; border: 1.5px solid var(--cizgi); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .sahne.acik, .balon.o, .yas-liste span.secili { animation: none; } }
 section.bolum { padding: 64px 0; border-top: 1px solid var(--cizgi); }
 section.bolum h2 { font-size: clamp(30px, 4.6vw, 46px); max-width: 16em; }
 .giris { color: var(--soluk); max-width: 38em; margin-top: 14px; }
@@ -113,17 +141,56 @@ footer { color: var(--soluk); font-size: 14px; padding-bottom: 40px; }
           <small>İçerik bir çocuk gelişimi uzmanının onayından geçtikten sonra web ve Android sürümü açılacak.</small>
         </div>
       </div>
-      <div class="telefon" aria-label="Uygulamadan örnek ekran">
-        <div class="ekran">
-          <div class="ad"><b>Bu Akşam</b><span>Ortaokul · 11–13 yaş</span></div>
-          <div class="aksam">
-            <span>Bu akşam dene · Telefon</span>
-            <h3>Telefonu elinden bırakmıyor</h3>
-            <p>Telefonsuz iki zaman seçin: yemek ve uykudan önceki bir saat. Kural sizin için de geçerli olsun.</p>
-            <p class="soz">“İkimiz için bir telefon planı yapalım. Sence hangi saatler telefonsuz olabilir?”</p>
-            <span class="dene">Denedim</span>
+      <div>
+        <div class="telefon" role="group" aria-label="Uygulamanın kısa tanıtım gösterimi">
+          <div class="ekran" id="demo" aria-live="polite">
+            <div class="ad"><b>Bu Akşam</b><span id="demo-ust">Hoş geldiniz</span></div>
+
+            <div class="sahne acik" data-ust="Hoş geldiniz">
+              <h4>Çocuğunuz hangi yaşta?</h4>
+              <p class="not">Kartlar ve danışman bu kategoriye göre çalışır.</p>
+              <div class="yas-liste">
+                <span>Bebeklik<small>0–2</small></span><span>Okul öncesi<small>3–5</small></span>
+                <span>İlkokul<small>6–10</small></span><span class="secili">Ortaokul<small>11–13</small></span>
+                <span>Lise<small>14–17</small></span><span>Yetişkin<small>18+</small></span>
+              </div>
+              <p class="not">Gerçek ad gerekmez. Takma ad, doğum ayı ve yılı yeterlidir.</p>
+            </div>
+
+            <div class="sahne" data-ust="Ortaokul · 11–13 yaş">
+              <div class="aksam">
+                <span>Bu akşam dene · Telefon</span>
+                <h3>Telefonu elinden bırakmıyor</h3>
+                <p>Telefonsuz iki zaman seçin: yemek ve uykudan önceki bir saat. Kural sizin için de geçerli olsun.</p>
+                <p class="soz">“İkimiz için bir telefon planı yapalım. Sence hangi saatler telefonsuz olabilir?”</p>
+                <span class="dene">Denedim</span>
+              </div>
+              <p class="kaynak">Her kartta kaynak, yazım tarihi ve yeniden inceleme tarihi bulunur.</p>
+            </div>
+
+            <div class="sahne" data-ust="Danışman · yapay zeka">
+              <p class="balon ben">Telefonu almak isteyince kapıyı çarpıp odasına gidiyor.</p>
+              <div class="balon o">
+                <div><b>Olası neden</b>Yasak, telefona ilgiyi artırabilir. Kuralı birlikte koymak uymayı kolaylaştırabilir.</div>
+                <div class="vurgu"><b>Bu akşam dene</b>Sakin bir anda telefonsuz iki zamanı birlikte seçin.</div>
+                <div><b>Örnek cümle</b>“Sence hangi saatler telefonsuz olabilir?”</div>
+                <small>Kaynak kartı: Telefonu elinden bırakmıyor</small>
+              </div>
+            </div>
+
+            <div class="sahne" data-ust="Günlük">
+              <h4>Denedikleriniz</h4>
+              <div class="kayit"><span class="iyi">İşe yaradı</span>Telefon planı<small>Yemekte telefonsuz kaldık, o da kabul etti.</small></div>
+              <div class="kayit"><span class="iyi">Biraz</span>Ödev saati<small>İlk gün zorlandı, yarın yeniden deneyeceğiz.</small></div>
+              <p class="not">Hangi adımın sizin evde işe yaradığını zamanla görürsünüz.</p>
+            </div>
           </div>
-          <p class="kaynak">Her kartta kaynak, yazım tarihi ve yeniden inceleme tarihi bulunur.</p>
+        </div>
+        <div class="tur">
+          <div class="tur-adimlar" id="demo-adimlar">
+            <button type="button" aria-current="true">1 Yaş</button><button type="button">2 Kart</button><button type="button">3 Danışman</button><button type="button">4 Günlük</button>
+          </div>
+          <div class="tur-alt"><span>Örnek gösterimdir. İçerik taslaktır.</span><button type="button" id="demo-oynat">Duraklat</button></div>
         </div>
       </div>
     </div>
@@ -189,5 +256,24 @@ footer { color: var(--soluk); font-size: 14px; padding-bottom: 40px; }
 
   <footer>Bu Akşam · Acil durumda uygulamayı değil 112’yi kullanın. Çocuğa yönelik şiddet, ihmal veya istismar için ALO 183.</footer>
 </div>
+<script>
+(function () {
+  var sahneler = document.querySelectorAll('#demo .sahne'), dugmeler = document.querySelectorAll('#demo-adimlar button');
+  var ust = document.getElementById('demo-ust'), oynat = document.getElementById('demo-oynat');
+  var az = window.matchMedia('(prefers-reduced-motion: reduce)').matches, i = 0, sayac = null;
+  function goster(n) {
+    i = (n + sahneler.length) % sahneler.length;
+    sahneler.forEach(function (s, k) { s.classList.toggle('acik', k === i); });
+    dugmeler.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    ust.textContent = sahneler[i].getAttribute('data-ust');
+  }
+  function dur() { clearInterval(sayac); sayac = null; oynat.textContent = 'Oynat'; }
+  function basla() { clearInterval(sayac); sayac = setInterval(function () { goster(i + 1); }, 5000); oynat.textContent = 'Duraklat'; }
+  dugmeler.forEach(function (d, k) { d.addEventListener('click', function () { dur(); goster(k); }); });
+  oynat.addEventListener('click', function () { if (sayac) dur(); else { goster(i + 1); basla(); } });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && sayac) dur(); });
+  if (az) dur(); else basla();
+})();
+</script>
 </body>
 </html>
