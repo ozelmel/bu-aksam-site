@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bu Akşam · Çocuğunuzla bu akşam ne deneyeceksiniz?</title>
+<meta name="description" content="Bu Akşam: çocuğunuzun yaşına göre her akşam denenebilecek tek bir adım, söyleyebileceğiniz bir cümle ve dayandığı kaynak. Yapay zeka destekli ebeveyn uygulaması.">
+<meta property="og:title" content="Bu Akşam">
+<meta property="og:description" content="Çocuğunuzla bu akşam ne deneyeceksiniz? Yaşa uygun tek adım, hazır bir cümle ve kaynağı.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Düzen: solda büyük başlık, sağda telefon ekranındaki kehribar kart; altında sakin, tek sütunlu bölümler. */
+  --kagit: #f1f4ef; --yuzey: #ffffff; --murekkep: #15231d; --soluk: #5a6961; --cizgi: #d6ddd5;
+  --vurgu: #1c6a49; --vurgu-zemin: #e1efe7; --lamba: #f0b233; --lamba-yazi: #2a1e02;
+  --baslik: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --govde: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --kagit: #0f1714; --yuzey: #18221e; --murekkep: #e8efea; --soluk: #9baba2; --cizgi: #2b3a33; --vurgu: #70c79b; --vurgu-zemin: #1d3329; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --kagit: #0f1714; --yuzey: #18221e; --murekkep: #e8efea; --soluk: #9baba2; --cizgi: #2b3a33; --vurgu: #70c79b; --vurgu-zemin: #1d3329; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--kagit); color: var(--murekkep); font-family: var(--govde); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--baslik); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+a { color: var(--vurgu); }
+:focus-visible { outline: 3px solid var(--lamba); outline-offset: 3px; }
+.sar { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header.ust { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+.marka { white-space: nowrap; font-family: var(--baslik); font-weight: 700; font-size: 22px; text-decoration: none; color: var(--murekkep); }
+.marka i, h1 i { font-style: normal; background: var(--lamba); color: var(--lamba-yazi); padding: 0 .22em; border-radius: .22em; }
+.hap { font-size: 13px; font-weight: 600; background: var(--vurgu-zemin); color: var(--vurgu); padding: 4px 11px; border-radius: 999px; }
+.dugme { display: inline-block; background: var(--vurgu); color: var(--yuzey); border: 1.5px solid var(--vurgu); font-weight: 600; text-decoration: none; padding: 13px 22px; border-radius: 999px; }
+.dugme.ikincil { background: transparent; color: var(--vurgu); }
+.dugme.yakinda { cursor: default; }
+.kahraman { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding-top: 36px; padding-bottom: 72px; }
+.kahraman > * { min-width: 0; }
+.kahraman h1 { font-size: clamp(42px, 7.4vw, 84px); font-weight: 700; }
+.kahraman .alt { font-size: 20px; color: var(--soluk); max-width: 30em; margin-top: 22px; }
+.eylem { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; align-items: center; }
+.eylem small { flex-basis: 100%; color: var(--soluk); font-size: 14px; }
+.telefon { background: var(--murekkep); border-radius: 38px; padding: 12px; max-width: 330px; margin: 0 auto; width: 100%; box-shadow: 0 30px 60px -30px rgba(21,35,29,.5); }
+.ekran { background: #f1f4ef; color: #15231d; border-radius: 28px; padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
+.ekran .ad { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: #5a6961; }
+.ekran .ad b { font-family: var(--baslik); font-size: 18px; color: #15231d; }
+.aksam { background: var(--lamba); color: var(--lamba-yazi); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.aksam span { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.aksam h3 { font-size: 23px; }
+.aksam p { font-size: 15.5px; font-weight: 500; line-height: 1.4; }
+.aksam .soz { background: rgba(255,255,255,.55); border-radius: 10px; padding: 10px 12px; font-weight: 400; font-size: 14.5px; }
+.aksam .dene { align-self: flex-start; background: var(--lamba-yazi); color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; }
+.ekran .kaynak { font-size: 12px; color: #5a6961; padding: 0 4px; }
+section.bolum { padding: 64px 0; border-top: 1px solid var(--cizgi); }
+section.bolum h2 { font-size: clamp(30px, 4.6vw, 46px); max-width: 16em; }
+.giris { color: var(--soluk); max-width: 38em; margin-top: 14px; }
+.uclu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.uclu > div { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.uclu b.no { font-family: var(--baslik); font-size: 15px; color: var(--vurgu); }
+.uclu h3 { font-size: 22px; }
+.uclu p { color: var(--soluk); font-size: 16px; }
+.egri-sar { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 30px; }
+.egri-sar > * { min-width: 0; }
+.egri { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; }
+.egri svg { width: 100%; height: auto; display: block; }
+.egri .cizgi { fill: none; stroke: var(--vurgu); stroke-width: 2.5; }
+.egri .alan { fill: var(--vurgu); opacity: .13; }
+.egri circle { fill: var(--yuzey); stroke: var(--vurgu); stroke-width: 2; }
+.egri circle.dip { fill: var(--lamba); stroke: var(--murekkep); }
+.egri text { font: 500 9.5px var(--govde); fill: var(--soluk); text-anchor: middle; }
+.egri p { font-size: 13px; color: var(--soluk); margin-top: 8px; }
+.yaslar { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.yaslar li { display: grid; grid-template-columns: 7.5em 4.2em 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--cizgi); font-size: 16px; align-items: baseline; }
+.yaslar li b { font-family: var(--baslik); font-size: 18px; }
+.yaslar li span { color: var(--soluk); font-variant-numeric: tabular-nums; }
+.yaslar li em { font-style: normal; color: var(--soluk); }
+.ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.ikili > div { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: 16px; padding: 22px; }
+.ikili h3 { font-size: 21px; margin-bottom: 10px; }
+.ikili ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; font-size: 16px; }
+.son { background: var(--murekkep); color: var(--kagit); border-radius: 24px; padding: 44px 28px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; margin: 64px 0 40px; }
+.son h2 { font-size: clamp(30px, 4.6vw, 44px); }
+.son p { opacity: .8; max-width: 36em; }
+.son .dugme { background: var(--lamba); color: var(--lamba-yazi); border-color: var(--lamba); }
+footer { color: var(--soluk); font-size: 14px; padding-bottom: 40px; }
+@media (max-width: 760px) {
+  .kahraman, .egri-sar, .ikili, .uclu { grid-template-columns: 1fr; }
+  .kahraman { gap: 36px; padding-bottom: 48px; }
+  section.bolum { padding: 44px 0; }
+  .yaslar li { grid-template-columns: 6.5em 3.6em 1fr; font-size: 15px; }
+}
+</style>
+</head>
+<body>
+<div class="sar">
+  <header class="ust">
+    <a class="marka" href="#ust">Bu <i>Akşam</i></a>
+    <span class="hap">Yakında</span>
+  </header>
+
+  <main id="ust">
+    <div class="kahraman">
+      <div>
+        <h1>Çocuğunuzla bu <i>akşam</i> ne deneyeceksiniz?</h1>
+        <p class="alt">Uzun eğitimler yerine, çocuğunuzun yaşına uygun tek bir adım, söyleyebileceğiniz bir cümle ve dayandığı kaynak. Sorunuz varsa yapay zeka danışmanı aynı kartlardan yanıt verir.</p>
+        <div class="eylem">
+          <span class="dugme yakinda">Erken erişim yakında</span>
+          <a class="dugme ikincil" href="#nasil">Nasıl çalışır?</a>
+          <small>İçerik bir çocuk gelişimi uzmanının onayından geçtikten sonra web ve Android sürümü açılacak.</small>
+        </div>
+      </div>
+      <div class="telefon" aria-label="Uygulamadan örnek ekran">
+        <div class="ekran">
+          <div class="ad"><b>Bu Akşam</b><span>Ortaokul · 11–13 yaş</span></div>
+          <div class="aksam">
+            <span>Bu akşam dene · Telefon</span>
+            <h3>Telefonu elinden bırakmıyor</h3>
+            <p>Telefonsuz iki zaman seçin: yemek ve uykudan önceki bir saat. Kural sizin için de geçerli olsun.</p>
+            <p class="soz">“İkimiz için bir telefon planı yapalım. Sence hangi saatler telefonsuz olabilir?”</p>
+            <span class="dene">Denedim</span>
+          </div>
+          <p class="kaynak">Her kartta kaynak, yazım tarihi ve yeniden inceleme tarihi bulunur.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="bolum" id="nasil">
+      <h2>Her yanıt aynı üç parçadan oluşur</h2>
+      <p class="giris">Ebeveyn akşam yorgunken uzun metin okumaz. Bu yüzden hem kartlar hem danışman aynı kısa biçimi kullanır.</p>
+      <div class="uclu">
+        <div><b class="no">1. parça</b><h3>Olası neden</h3><p>Davranışın arkasında ne olabileceğini bir iki cümleyle anlatır. Kesin tanı koymaz.</p></div>
+        <div><b class="no">2. parça</b><h3>Bu akşam dene</h3><p>Aynı akşam uygulanabilecek tek bir somut adım önerir. Denediğinizde günlüğe işlersiniz.</p></div>
+        <div><b class="no">3. parça</b><h3>Örnek cümle</h3><p>Çocuğunuza söyleyebileceğiniz hazır bir cümle verir. Uygulama için yazılmıştır, alıntı değildir.</p></div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h2>Çocuğun yaşına göre altı kategori</h2>
+      <p class="giris">Her çocuk için ayrı profil açılır ve kategori doğum ayına göre kendiliğinden değişir. İlk sürümde en derin içerik ortaokul döneminde: 65 kartın 40’ı bu yaş grubuna ait.</p>
+      <div class="egri-sar">
+        <ul class="yaslar">
+          <li><b>Bebeklik</b><span>0–2</span><em>Uyku, ekran, dil gelişimi, beslenme</em></li>
+          <li><b>Okul öncesi</b><span>3–5</span><em>Öfke, sınırlar, oyun</em></li>
+          <li><b>İlkokul</b><span>6–10</span><em>Ödev, övgü dili, arkadaşlık</em></li>
+          <li><b>Ortaokul</b><span>11–13</span><em>Telefon, okul, arkadaşlık, duygular, ergenlik</em></li>
+          <li><b>Lise</b><span>14–17</span><em>Bölüm seçimi, sınav kaygısı, özerklik</em></li>
+          <li><b>Yetişkin</b><span>18+</span><em>Ayrışma, sınırlar, birlikte yaşam</em></li>
+        </ul>
+        <div class="egri">
+          <svg viewBox="0 0 320 138" role="img" aria-label="Çocuğun yaşına göre ebeveyn mutluluğunun göreli eğrisi. Bebeklikte ve yetişkinlikte yüksek, ortaokulda en düşük.">
+            <path class="alan" d="M24 28.2 C51.2 28.2 51.2 47 78.4 47 C105.6 47 105.6 57.9 132.8 57.9 C160 57.9 160 76.6 187.2 76.6 C214.4 76.6 214.4 57.9 241.6 57.9 C268.8 57.9 268.8 28.2 296 28.2 L296 118 L24 118 Z"/>
+            <path class="cizgi" d="M24 28.2 C51.2 28.2 51.2 47 78.4 47 C105.6 47 105.6 57.9 132.8 57.9 C160 57.9 160 76.6 187.2 76.6 C214.4 76.6 214.4 57.9 241.6 57.9 C268.8 57.9 268.8 28.2 296 28.2"/>
+            <circle cx="24" cy="28.2" r="4"/><circle cx="78.4" cy="47" r="4"/><circle cx="132.8" cy="57.900" r="4"/><circle class="dip" cx="187.2" cy="76.6" r="7"/><circle cx="241.6" cy="57.9" r="4"/><circle cx="296" cy="28.2" r="4"/>
+            <text x="24" y="132">0–2</text><text x="78.4" y="132">3–5</text><text x="132.8" y="132">6–10</text><text x="187.2" y="132">11–13</text><text x="241.6" y="132">14–17</text><text x="296" y="132">18+</text>
+          </svg>
+          <p>İki araştırmada ebeveynlerin en zorlandığı dönem ortaokul yılları çıktı. Göreli eğilimdir, ABD verisine dayanır ve Türkiye’yi temsil etmez. Kaynak: <a href="https://news.asu.edu/20160121-discoveries-moms-you-think-babies-are-tough-wait-until-middle-school" target="_blank" rel="noopener">Luthar ve Ciciolla, 2016</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6136658" target="_blank" rel="noopener">Meier ve ark., 2018</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h2>Danışmanın yaptıkları ve yapmadıkları</h2>
+      <p class="giris">Danışman bir yapay zekadır ve bunu her ekranda söyler. Güvenilir olması için kuralları baştan dar tutuldu.</p>
+      <div class="ikili">
+        <div><h3>Yapar</h3><ul><li>Yalnızca çocuğun yaş kategorisindeki kartlardan yanıt verir.</li><li>Yanıtın altında dayandığı kartı ve kaynağını gösterir.</li><li>Uygun kart yoksa bilmediğini söyler ve soruyu içerik listesine ekler.</li><li>Risk içeren mesajda tavsiyeyi durdurur, 112 ve ALO 183’e yönlendirir.</li></ul></div>
+        <div><h3>Yapmaz</h3><ul><li>Tanı koymaz, ilaç veya tedavi önermez.</li><li>Hiçbir uzmanın ağzından konuşmaz.</li><li>Çocuğun gerçek adını veya doğum gününü istemez; takma ad, ay ve yıl yeterlidir.</li><li>Bir çocuk gelişimi uzmanının veya doktorun yerini tutmaz.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <h2>Uygulamada başka neler var?</h2>
+      <div class="uclu">
+        <div><h3>Deneme günlüğü</h3><p>Denediğiniz adımı ve nasıl gittiğini kaydedersiniz. Hangi yaklaşımın sizin evde işe yaradığını görürsünüz.</p></div>
+        <div><h3>Aile ekran planı</h3><p>Yasak yerine çocukla birlikte yazılan bir plan: ekransız zamanlar, cihazların gece duracağı yer ve herkes için geçerli kurallar.</p></div>
+        <div><h3>Verileriniz sizde</h3><p>Açık rıza ile başlar. Sohbeti veya tüm verilerinizi tek düğmeyle silebilirsiniz.</p></div>
+      </div>
+    </section>
+
+    <div class="son">
+      <h2>İlk sürüm hazırlanıyor</h2>
+      <p>Kartlar şu an taslak. Bir çocuk gelişimi uzmanı onayladıktan sonra uygulama herkese açılacak.</p>
+      <span class="dugme yakinda">Erken erişim yakında</span>
+    </div>
+  </main>
+
+  <footer>Bu Akşam · Acil durumda uygulamayı değil 112’yi kullanın. Çocuğa yönelik şiddet, ihmal veya istismar için ALO 183.</footer>
+</div>
+</body>
+</html>
